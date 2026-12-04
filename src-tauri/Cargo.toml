@@ -1,0 +1,46 @@
+[package]
+name = "mouse-glass"
+version = "0.1.0"
+description = "Tray widget showing the battery of all wireless mice"
+edition = "2021"
+default-run = "mouse-glass"
+
+[lib]
+name = "mouse_glass"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mouse-glass"
+path = "src/main.rs"
+
+[[bin]]
+name = "hidlist"
+path = "src/bin/hidlist.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+hidapi = { version = "2.6", features = ["windows-native"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Raw Input: notice instantly when you pick up a different mouse (already in the tree via Tauri)
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_Input",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+# Small, fast binary
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

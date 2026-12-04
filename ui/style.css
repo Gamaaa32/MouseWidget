@@ -1,0 +1,181 @@
+/* MouseGlass — desktop widget. A stack of small floating glass cards, top-right of the screen.
+   The window itself is fully transparent (no acrylic), so each card carries its own tint.
+   Always visible => NO continuous animations at all. */
+
+:root {
+  --w: 284px;
+  --gap: 8px;
+  --pad: 10px;       /* room for the card shadows inside the transparent window */
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+
+  /* dark (default) */
+  --fg: rgba(255, 255, 255, 0.95);
+  --fg-2: rgba(255, 255, 255, 0.60);
+  --glass: rgba(18, 20, 30, 0.62);
+  --glass-2: rgba(18, 20, 30, 0.48);
+  --edge: rgba(255, 255, 255, 0.10);
+  --edge-hi: rgba(255, 255, 255, 0.16);
+  --shadow: rgba(0, 0, 0, 0.35);
+  --track: rgba(255, 255, 255, 0.12);
+  --hole: rgba(22, 24, 34, 0.92);
+
+  --good: 142;
+  --mid: 38;
+  --low: 4;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fg: rgba(12, 14, 22, 0.92);
+    --fg-2: rgba(12, 14, 22, 0.55);
+    --glass: rgba(255, 255, 255, 0.74);
+    --glass-2: rgba(255, 255, 255, 0.58);
+    --edge: rgba(0, 0, 0, 0.06);
+    --edge-hi: rgba(255, 255, 255, 0.9);
+    --shadow: rgba(20, 30, 60, 0.18);
+    --track: rgba(0, 0, 0, 0.08);
+    --hole: rgba(250, 250, 253, 0.96);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  color: var(--fg);
+  font: 13px/1.3 var(--font);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.stack {
+  width: var(--w);
+  list-style: none;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ---------- card ---------- */
+.card {
+  --h: var(--good);
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  column-gap: 11px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--glass), var(--glass-2));
+  box-shadow:
+    inset 0 1px 0 var(--edge-hi),
+    inset 0 0 0 1px var(--edge),
+    0 6px 18px var(--shadow);
+  animation: in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* clickable: opens the mouse's app / web driver */
+.card[data-id] { cursor: pointer; transition: filter 0.15s, transform 0.1s; }
+.card[data-id]:hover { filter: brightness(1.12); }
+.card[data-id]:active { transform: scale(0.985); }
+.state.err { color: hsl(var(--low) 90% 62%); white-space: normal; }
+
+.card.mid { --h: var(--mid); }
+.card.low { --h: var(--low); }
+
+/* battery ring with the brand monogram inside */
+.ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(hsl(var(--h) 80% 55%) calc(var(--lvl) * 1%), var(--track) 0);
+}
+.mono {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hole);
+  font: 700 10.5px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  color: hsl(var(--bh) 70% 68%);
+}
+@media (prefers-color-scheme: light) { .mono { color: hsl(var(--bh) 60% 40%); } }
+.mono.small { font-size: 9px; }
+
+/* brand logos inside the ring */
+.mono.logo { color: var(--fg); overflow: hidden; }
+.mono.logo svg { width: 16px; height: 16px; }
+.mono.logo .mask {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+.mono.img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.info { min-width: 0; }
+.name {
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.state {
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.pct {
+  display: flex;
+  align-items: baseline;
+  font: 600 22px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.pct small { margin-left: 1px; font-size: 11px; font-weight: 600; color: var(--fg-2); }
+.card.low .pct { color: hsl(var(--low) 90% 62%); }
+.bolt { width: 10px; height: 14px; margin-right: 4px; align-self: center; color: hsl(var(--mid) 100% 58%); }
+
+/* nothing connected */
+.empty {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--fg-2);
+  background: var(--glass-2);
+  box-shadow: inset 0 0 0 1px var(--edge), 0 4px 14px var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+
+/* ---------- browser preview (no Tauri): fake wallpaper, widget top-right ---------- */
+html.preview {
+  min-height: 100%;
+  background:
+    radial-gradient(45% 55% at 25% 35%, #3b2a8a 0%, transparent 60%),
+    radial-gradient(40% 50% at 75% 70%, #0d5f6b 0%, transparent 60%),
+    #0b0c16;
+}
+@media (prefers-color-scheme: light) {
+  html.preview { background:
+    radial-gradient(45% 55% at 25% 35%, #c9bcff 0%, transparent 60%),
+    radial-gradient(40% 50% at 75% 70%, #a6ece0 0%, transparent 60%),
+    #e9ecf5; }
+}
+html.preview body { min-height: 100vh; display: flex; justify-content: flex-end; padding: 6px; }

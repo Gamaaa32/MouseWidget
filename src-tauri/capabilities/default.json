@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Widget window: app commands + events only",
+  "windows": ["widget"],
+  "permissions": ["core:default"]
+}

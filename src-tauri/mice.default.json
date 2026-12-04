@@ -1,0 +1,182 @@
+{
+  "poll_interval_secs": 20,
+  "low_battery_threshold": 20,
+  "ui_scale": 1.0,
+  "mice": [
+    {
+      "id": "logitech-gpx3",
+      "name": "G Pro X3 Superstrike",
+      "brand": "logitech",
+      "settings": "C:/Program Files/LGHUB/system_tray/lghub_system_tray.exe",
+      "driver": { "type": "logitech" }
+    },
+    {
+      "id": "gwolves-1",
+      "name": "G-Wolves HTX Ultra 8K",
+      "brand": "gwolves",
+      "settings": "https://www.mouse.fit/#/",
+      "driver": {
+        "type": "generic",
+        "vid": "0x33e4",
+        "pid": ["0x5617", "0x5608"],
+        "usage_page": "0xffff",
+        "usage": "0x0000",
+        "request":  { "kind": "feature", "report_id": "0x00", "bytes": "00 00 02 02 00 83", "pad_to": 64, "delay_ms": 100 },
+        "response": {
+          "kind": "feature",
+          "report_id": "0x00",
+          "length": 64,
+          "matches": [ { "offset": 5, "value": "0x83" } ],
+          "battery": { "offset": 7 },
+          "charging": { "offset": 6, "value": "0x01" },
+          "offline":  [ { "offset": 0, "value": "0xa0" } ]
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "wlmouse-1",
+      "name": "WLmouse Beast G",
+      "brand": "wlmouse",
+      "settings": "https://gm.wlmouse.gg/#/project/items",
+      "driver": {
+        "type": "generic",
+        "vid": "0x36a7",
+        "pid": "0xa860",
+        "usage_page": "0xffff",
+        "usage": "0x0000",
+        "request":  { "kind": "feature", "report_id": "0x00", "bytes": "00 00 02 02 00 83", "pad_to": 64, "delay_ms": 100 },
+        "response": {
+          "kind": "feature",
+          "report_id": "0x00",
+          "length": 64,
+          "matches": [ { "offset": 5, "value": "0x83" } ],
+          "battery": { "offset": 7 },
+          "charging": { "offset": 6, "value": "0x01" },
+          "offline":  [ { "offset": 0, "value": "0xa0" } ]
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "atk-1",
+      "name": "ATK F1 V3 Ultimate+",
+      "brand": "atk",
+      "settings": "https://hub.atk.pro/",
+      "driver": {
+        "type": "generic",
+        "vid": "0x373b",
+        "pid": "0x1278",
+        "usage_page": "0xff02",
+        "identify": {
+          "request": { "kind": "output", "report_id": "0x08", "bytes": "12 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3b", "pad_to": 16 },
+          "matches": [ { "offset": 0, "value": "0x12" } ],
+          "expect":  [ { "offset": 5, "value": "0x01" }, { "offset": 6, "value": "0x21" } ]
+        },
+        "request":  { "kind": "output", "report_id": "0x08", "bytes": "04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 49", "pad_to": 16 },
+        "response": {
+          "kind": "input",
+          "report_id": "0x08",
+          "matches": [ { "offset": 0, "value": "0x04" } ],
+          "battery": { "offset": 5 }
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "atk-2",
+      "name": "ATK X1 Air+",
+      "brand": "atk",
+      "settings": "https://hub.atk.pro/",
+      "driver": {
+        "type": "generic",
+        "vid": "0x373b",
+        "pid": "0x1278",
+        "usage_page": "0xff02",
+        "identify": {
+          "request": { "kind": "output", "report_id": "0x08", "bytes": "12 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3b", "pad_to": 16 },
+          "matches": [ { "offset": 0, "value": "0x12" } ],
+          "expect":  [ { "offset": 5, "value": "0x05" }, { "offset": 6, "value": "0x20" } ]
+        },
+        "request":  { "kind": "output", "report_id": "0x08", "bytes": "04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 49", "pad_to": 16 },
+        "response": {
+          "kind": "input",
+          "report_id": "0x08",
+          "matches": [ { "offset": 0, "value": "0x04" } ],
+          "battery": { "offset": 5 }
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "crdrako-1",
+      "name": "CRDRAKO KO-ONE",
+      "brand": "crdrako",
+      "settings": "https://panel.crdrako.com/#/",
+      "driver": {
+        "type": "generic",
+        "vid": "0x373e",
+        "pid": "0x006b",
+        "usage_page": "0xffff",
+        "usage": "0x0000",
+        "request":  { "kind": "feature", "report_id": "0x00", "bytes": "00 00 02 02 00 83", "pad_to": 64, "delay_ms": 100 },
+        "response": {
+          "kind": "feature",
+          "report_id": "0x00",
+          "length": 64,
+          "matches": [ { "offset": 5, "value": "0x83" } ],
+          "battery": { "offset": 7 },
+          "charging": { "offset": 6, "value": "0x01" },
+          "offline":  [ { "offset": 0, "value": "0xa0" } ]
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "wlmouse-2",
+      "name": "WLmouse Beast Max",
+      "brand": "wlmouse",
+      "settings": "https://gm.wlmouse.gg/#/project/items",
+      "driver": {
+        "type": "generic",
+        "vid": "0x36a7",
+        "pid": "0xa880",
+        "usage_page": "0xffff",
+        "usage": "0x0000",
+        "request":  { "kind": "feature", "report_id": "0x00", "bytes": "00 00 02 02 00 83", "pad_to": 64, "delay_ms": 100 },
+        "response": {
+          "kind": "feature",
+          "report_id": "0x00",
+          "length": 64,
+          "matches": [ { "offset": 5, "value": "0x83" } ],
+          "battery": { "offset": 7 },
+          "charging": { "offset": 6, "value": "0x01" },
+          "offline":  [ { "offset": 0, "value": "0xa0" } ]
+        },
+        "timeout_ms": 500
+      }
+    },
+    {
+      "id": "_example-generic",
+      "name": "EXAMPLE - schema reference only",
+      "brand": "atk",
+      "enabled": false,
+      "driver": {
+        "type": "generic",
+        "vid": "0x373b",
+        "pid": "0x1084",
+        "usage_page": "0xff02",
+        "request":  { "kind": "output", "report_id": "0x08", "bytes": "04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 49", "pad_to": 16 },
+        "response": {
+          "kind": "input",
+          "report_id": "0x08",
+          "matches":  [ { "offset": 0, "value": "0x04" } ],
+          "battery":  { "offset": 5 },
+          "charging": { "offset": 6, "value": "0x01" },
+          "offline":  [ { "offset": 1, "value": "0x01" } ]
+        },
+        "timeout_ms": 400
+      }
+    }
+  ]
+}
