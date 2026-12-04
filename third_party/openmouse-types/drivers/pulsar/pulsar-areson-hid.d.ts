@@ -1,0 +1,16 @@
+import type { MouseLighting, MouseStatus } from "../mouse-types.ts";
+import { PulsarHidClient, type PulsarDeviceInfo } from "./pulsar-hid.ts";
+export declare const PULSAR_ARESON_VENDOR_ID = 9639;
+export declare class PulsarAresonHidClient extends PulsarHidClient {
+    protected readonly responseReportId = 9;
+    static isSupported(device: HIDDevice): boolean;
+    readDeviceInfo(): Promise<PulsarDeviceInfo>;
+    readStatus(): Promise<MouseStatus>;
+    getDpiOptions(): number[];
+    /** Fallen models only: writes the main RGB zone and returns what the mouse kept. */
+    setLighting(lighting: MouseLighting): Promise<MouseLighting>;
+    private model;
+    protected isVgnReceiver(): boolean;
+    protected sendPacket(packet: Uint8Array<ArrayBuffer>): Promise<void>;
+}
+//# sourceMappingURL=pulsar-areson-hid.d.ts.map
