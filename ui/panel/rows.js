@@ -22,6 +22,8 @@ const SIMPLE = [
   ["sensor", "angleSnapping", "Angle snapping", "toggle", "setAngleSnapping"],
   ["sensor", "rippleControl", "Ripple control", "toggle", "setRippleControl"],
   ["click", "debounceMs", "Debounce (ms)", "number", "setDebounceTime"],
+  ["click", "speedClickLeft", "Left speed click", "toggle", "setSpeedClickLeft"],
+  ["click", "speedClickRight", "Right speed click", "toggle", "setSpeedClickRight"],
   ["more", "sleepTimeout", "Sleep after (s)", "number", "setSleepTimeout"],
   ["more", "performanceMode", "Performance mode", "toggle", "setPerformanceMode"],
   ["more", "longRangeMode", "Long range mode", "toggle", "setLongRangeMode"],

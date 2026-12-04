@@ -3,7 +3,7 @@ import { createHid } from "../hidshim.js";
 import { buildTabs } from "./rows.js";
 import { applySetting } from "./apply.js";
 import { addCompetitiveMode } from "./gwolves.js";
-import { waitForReply } from "./crdrako.js";
+import { waitForReply, addSpeedClick } from "./crdrako.js";
 
 const { invoke } = window.__TAURI__.core;
 const $ = (s) => document.querySelector(s);
@@ -102,7 +102,7 @@ async function load() {
       .sort((a, b) => drivers.clientSupportScore(b) - drivers.clientSupportScore(a))
       .find((d) => (client = drivers.createSupportedClient(waitForReply(d))));
     if (!device) throw new Error(keys.length ? "This connection is not supported" : ASLEEP);
-    client = addCompetitiveMode(client, device);
+    client = addSpeedClick(addCompetitiveMode(client, device), device);
     if (!device.opened) await device.open();
     status = await withTimeout(client.readStatus(), 60000);
     render();
