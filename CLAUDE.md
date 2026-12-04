@@ -134,5 +134,5 @@ value from `state.json` faded, with "x jam lalu".
 - `ui/vendor/openmouse-protocol/` = @openmouse/protocol 0.66.0 (AGPL, project is AGPL now). No npm install, no bundler.
 - `src-tauri/src/bridge.rs` + `ui/hidshim.js`: WebHID stand-in. `hid/group.rs::is_blocked` keeps wired WLmouse untouched.
 - `ui/detect.js`: mice not claimed by mice.json are read with readStatus() only.
-- Plan/ledger: `docs/superpowers/plans/2026-12-04-openmouse-settings.md`, `.superpowers/sdd/`. Next: Task 6-7 (settings panel).
+- Plan/ledger: `docs/superpowers/plans/2026-12-04-openmouse-settings.md`, `.superpowers/sdd/`. Auto-detect verified by the owner (2026-12-05). Next: Task 6-7 (settings panel).
 - JS tests: `node --test tests/*.test.js`.
