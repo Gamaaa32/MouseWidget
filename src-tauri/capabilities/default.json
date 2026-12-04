@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Widget window: app commands + events only",
-  "windows": ["widget"],
+  "description": "Widget and settings panel: app commands + events only",
+  "windows": ["widget", "panel-*"],
   "permissions": ["core:default"]
 }

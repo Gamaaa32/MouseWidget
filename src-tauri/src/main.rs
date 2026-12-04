@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod bridge;
+mod panel;
 mod poller;
 #[cfg(windows)]
 mod rawinput;
@@ -95,6 +96,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             get_state, refresh, fit_widget, open_settings, configured_ids,
+            panel::open_panel, panel::close_panel, panel::panel_open, panel::panel_devices,
             bridge::hid_list, bridge::hid_open, bridge::hid_close, bridge::hid_send, bridge::hid_get_feature
         ])
         .build(tauri::generate_context!())

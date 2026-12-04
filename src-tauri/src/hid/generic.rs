@@ -70,6 +70,21 @@ pub fn read(api: &HidApi, c: &GenericConfig) -> Reading {
     }
 }
 
+/// Paths of the dongles that answer `identify` as this mouse (settings panel).
+pub fn identified_paths(api: &HidApi, c: &GenericConfig) -> Vec<String> {
+    let Some(id) = &c.identify else { return Vec::new() };
+    api.device_list()
+        .filter(|d| {
+            d.vendor_id() == c.vid
+                && c.pid.contains(&d.product_id())
+                && c.usage_page.map_or(true, |u| d.usage_page() == u)
+                && c.usage.map_or(true, |u| d.usage() == u)
+        })
+        .filter(|d| d.open_device(api).is_ok_and(|dev| identify(&dev, c, id) == Ok(Some(true))))
+        .map(|d| d.path().to_string_lossy().into_owned())
+        .collect()
+}
+
 fn send(dev: &HidDevice, r: &Request) -> Result<(), String> {
     let mut buf = Vec::with_capacity(65);
     buf.push(r.report_id);

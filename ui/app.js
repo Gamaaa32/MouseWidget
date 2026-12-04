@@ -117,19 +117,19 @@
   };
 
   const api = PREVIEW
-    ? { get: async () => MOCK, openSettings: async (id) => console.log("open settings for", id) }
+    ? { get: async () => MOCK, openPanel: async (id) => console.log("open panel for", id) }
     : {
         get: () => TAURI.core.invoke("get_state"),
-        openSettings: (id) => TAURI.core.invoke("open_settings", { id }),
+        openPanel: (id) => TAURI.core.invoke("open_panel", { id }),
       };
 
   if (PREVIEW) document.documentElement.classList.add("preview");
 
-  // Click a card = open that mouse's app / web driver ("settings" in mice.json).
+  // Click a card = open its settings panel.
   $("#list").addEventListener("click", (e) => {
     const card = e.target.closest(".card[data-id]");
     if (!card) return;
-    api.openSettings(card.dataset.id).catch((err) => {
+    api.openPanel(card.dataset.id).catch((err) => {
       // show the reason on the card for a few seconds instead of failing silently
       const st = card.querySelector(".state");
       const old = st.textContent;
@@ -158,7 +158,8 @@
   async function update(next) {
     snapshot = next;
     show();
-    if (!scan) return;
+    // the panel is talking to its mouse: leave the HID devices alone
+    if (!scan || (await TAURI.core.invoke("panel_open"))) return;
     try {
       detected = await scan();
       show();

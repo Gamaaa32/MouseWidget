@@ -19,6 +19,8 @@ struct Part {
 struct Open {
     parts: Vec<Part>,
     alive: Arc<AtomicBool>,
+    /// widget detector and panel may hold the same device
+    users: u32,
 }
 
 #[derive(Default)]
@@ -105,7 +107,8 @@ pub fn hid_list() -> Result<Vec<DeviceInfo>, String> {
 #[tauri::command(async)]
 pub fn hid_open(app: AppHandle, bridge: State<Bridge>, key: String) -> Result<(), String> {
     let mut open = bridge.0.lock().unwrap();
-    if open.contains_key(&key) {
+    if let Some(o) = open.get_mut(&key) {
+        o.users += 1;
         return Ok(());
     }
     let api = api()?;
@@ -126,7 +129,7 @@ pub fn hid_open(app: AppHandle, bridge: State<Bridge>, key: String) -> Result<()
     if parts.is_empty() {
         return Err("cannot open device".into());
     }
-    open.insert(key, Open { parts, alive });
+    open.insert(key, Open { parts, alive, users: 1 });
     Ok(())
 }
 
@@ -148,8 +151,21 @@ fn spawn_reader(app: AppHandle, key: String, dev: HidDevice, numbered: bool, ali
 
 #[tauri::command(async)]
 pub fn hid_close(bridge: State<Bridge>, key: String) {
-    if let Some(o) = bridge.0.lock().unwrap().remove(&key) {
+    let mut open = bridge.0.lock().unwrap();
+    let Some(o) = open.get_mut(&key) else { return };
+    o.users -= 1;
+    if o.users == 0 {
         o.alive.store(false, Ordering::Relaxed);
+        open.remove(&key);
+    }
+}
+
+impl Bridge {
+    /// A destroyed panel cannot close its handles itself.
+    pub fn close_all(&self) {
+        for (_, o) in self.0.lock().unwrap().drain() {
+            o.alive.store(false, Ordering::Relaxed);
+        }
     }
 }
 

@@ -15,6 +15,8 @@ pub struct Shared {
     cache: Mutex<Cache>,
     api: Mutex<Option<HidApi>>,
     last: Mutex<Option<Snapshot>>,
+    /// One entry per open settings panel.
+    paused: Mutex<Vec<String>>,
 }
 
 impl Shared {
@@ -36,6 +38,7 @@ impl Shared {
             cache_path,
             api: Mutex::new(None),
             last: Mutex::new(None),
+            paused: Mutex::new(Vec::new()),
         })
     }
 
@@ -62,6 +65,23 @@ impl Shared {
             poll_interval_secs: cfg.poll_interval_secs,
             ui_scale: cfg.ui_scale,
         }
+    }
+
+    /// Stop polling this mouse. Returns after a poll that is already running has finished.
+    pub fn pause(&self, id: &str) {
+        self.paused.lock().unwrap().push(id.to_string());
+        drop(self.api.lock().unwrap());
+    }
+
+    pub fn resume(&self, id: &str) {
+        let mut p = self.paused.lock().unwrap();
+        if let Some(i) = p.iter().position(|x| x == id) {
+            p.remove(i);
+        }
+    }
+
+    pub fn panel_open(&self) -> bool {
+        !self.paused.lock().unwrap().is_empty()
     }
 
     pub fn config(&self) -> Config {
@@ -116,7 +136,8 @@ pub fn poll_now(app: &AppHandle) -> Snapshot {
             return shared.snapshot();
         };
         let mut cache = shared.cache.lock().unwrap();
-        let snap = mouse_glass::poll_all(api, &cfg, &mut cache);
+        let paused = shared.paused.lock().unwrap().clone();
+        let snap = mouse_glass::poll_all(api, &cfg, &mut cache, &paused);
         mouse_glass::save_cache(&shared.cache_path, &cache);
         snap
     };

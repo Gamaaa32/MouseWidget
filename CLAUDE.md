@@ -136,3 +136,5 @@ value from `state.json` faded, with "x jam lalu".
 - `ui/detect.js`: mice not claimed by mice.json are read with readStatus() only.
 - Plan/ledger: `docs/superpowers/plans/2026-12-04-openmouse-settings.md`, `.superpowers/sdd/`. Auto-detect verified by the owner (2026-12-05). Next: Task 6-7 (settings panel).
 - JS tests: `node --test tests/*.test.js`.
+- Settings panel (2026-12-05): `ui/panel/` + `src/panel.rs`. Click a card -> panel left of the widget; its mouse is not polled until the window is destroyed. Rows come from `ui/panel/rows.js` (only reported values with a setter), every write is read back (`apply.js`). Not yet verified on real mice.
+- Rules: never `npm install` (vendored files only, new download needs the owner's OK); project is AGPL-3.0-or-later; never call firmware / pairing / reset functions of the package; wired WLmouse (36a7:a861/a881) stays blocked.

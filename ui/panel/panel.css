@@ -1,0 +1,20 @@
+/* Settings panel, same glass as the widget (colours come from ../style.css). No animations. */
+.panel { height: 100vh; display: flex; flex-direction: column; gap: 8px; padding: 12px;
+  background: var(--glass); border: 1px solid var(--edge); border-top-color: var(--edge-hi); border-radius: 18px; }
+header { display: flex; align-items: center; gap: 6px; }
+.who { flex: 1; min-width: 0; }
+#name { font: 600 15px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sub, #note, footer, .row .hint { color: var(--fg-2); font-size: 11px; }
+button, input, select { font: inherit; color: inherit; background: var(--track); border: 1px solid var(--edge); border-radius: 9px; padding: 4px 9px; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+nav { display: flex; gap: 4px; }
+nav button { flex: 1; background: transparent; }
+nav button.on { background: var(--track); border-color: var(--edge-hi); }
+#rows { flex: 1; overflow-y: auto; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--edge); }
+.row input[type=number], .row select { width: 96px; }
+.row select option { color: #000; background: #fff; }
+.row input[type=checkbox] { width: 18px; height: 18px; accent-color: hsl(var(--good) 60% 45%); }
+:disabled { opacity: .5; }
+footer.err { color: hsl(var(--low) 80% 62%); }
