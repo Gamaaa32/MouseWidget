@@ -43,6 +43,13 @@ fn add(list: &mut Vec<ReportInfo>, id: u8, item: ReportItem) {
     }
 }
 
+/// Data length in bytes of report `id` (without the report id), if the list declares it.
+pub fn report_len(reports: &[ReportInfo], id: u8) -> Option<usize> {
+    let r = reports.iter().find(|r| r.report_id == id)?;
+    let bits: u32 = r.items.iter().map(|i| i.report_size * i.report_count).sum();
+    Some(bits.div_ceil(8) as usize)
+}
+
 /// Returns the top-level collections. Malformed or truncated input ends parsing early.
 pub fn parse(desc: &[u8]) -> Vec<Collection> {
     let mut top = Vec::new();
@@ -138,6 +145,13 @@ mod tests {
         assert_eq!(c[0].children.len(), 1);
         assert_eq!(c[0].input_reports.len(), 1);
         assert_eq!(c[0].children[0].input_reports.len(), 1);
+    }
+
+    #[test]
+    fn report_length_in_bytes() {
+        let c = parse(&[0x06, 0xff, 0xff, 0x09, 0x00, 0xa1, 0x01, 0x75, 0x08, 0x95, 0x40, 0xb1, 0x02, 0xc0]);
+        assert_eq!(super::report_len(&c[0].feature_reports, 0), Some(64));
+        assert_eq!(super::report_len(&c[0].feature_reports, 5), None);
     }
 
     #[test]

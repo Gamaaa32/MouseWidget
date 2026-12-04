@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod bridge;
 mod poller;
 #[cfg(windows)]
 mod rawinput;
@@ -53,6 +54,7 @@ fn main() {
     tauri::Builder::default()
         // rawinput.rs owns the process's raw mouse input; Tauri must not register its own.
         .device_event_filter(tauri::DeviceEventFilter::Never)
+        .manage(bridge::Bridge::default())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             widget::toggle(app);
         }))
@@ -85,7 +87,10 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_state, refresh, fit_widget, open_settings])
+        .invoke_handler(tauri::generate_handler![
+            get_state, refresh, fit_widget, open_settings,
+            bridge::hid_list, bridge::hid_open, bridge::hid_close, bridge::hid_send, bridge::hid_get_feature
+        ])
         .build(tauri::generate_context!())
         .expect("error while building MouseGlass")
         .run(|_app, event| {
