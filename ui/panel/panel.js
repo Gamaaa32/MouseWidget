@@ -106,7 +106,7 @@ async function load() {
     say(Object.values(tabs).some((t) => t.length) ? "" : "No adjustable settings reported");
   } catch (e) {
     console.warn(e);
-    say(e.message === "timeout" ? ASLEEP : String(e.message ?? e), true);
+    say(/timeout|no answer|asleep/i.test(e.message) ? ASLEEP : String(e.message ?? e), true);
     $("#retry").hidden = false;
   }
 }

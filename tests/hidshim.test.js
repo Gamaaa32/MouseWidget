@@ -52,3 +52,8 @@ test("same device object is returned on the next listing", async () => {
   const [again] = await hid.getDevices();
   assert.equal(first, again);
 });
+
+test("devices expose the group key", async () => {
+  const hid = createHid({ invoke: async () => [{ key: "k1", collections: [] }], listen: async () => {} });
+  assert.equal((await hid.getDevices())[0].key, "k1");
+});

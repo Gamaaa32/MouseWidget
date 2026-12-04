@@ -19,6 +19,7 @@ export function createHid({ invoke, listen }) {
   function make(info) {
     const key = info.key;
     const device = {
+      key, // panel.js matches this against panel_devices
       vendorId: info.vendorId,
       productId: info.productId,
       productName: info.productName,
