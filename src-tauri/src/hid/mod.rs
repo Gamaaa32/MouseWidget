@@ -1,5 +1,6 @@
 pub mod descriptor;
 pub mod generic;
+pub mod group;
 pub mod logitech;
 
 use crate::config::DriverConfig;
