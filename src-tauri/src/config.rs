@@ -277,3 +277,32 @@ pub fn parse(json: &str) -> Result<Config, String> {
     // Some Windows editors save UTF-8 with a BOM, which serde_json rejects.
     serde_json::from_str(json.trim_start_matches('\u{feff}')).map_err(|e| e.to_string())
 }
+
+/// A vendor/product claim made by mice.json; auto-detect leaves these alone.
+/// An empty `pids` list claims the whole vendor (Logitech entry without `pid`).
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct Claim {
+    pub vid: u16,
+    pub pids: Vec<u16>,
+}
+
+pub fn claims(cfg: &Config) -> Vec<Claim> {
+    cfg.mice
+        .iter()
+        .filter_map(|m| match &m.driver {
+            DriverConfig::Logitech(c) => Some(Claim { vid: 0x046d, pids: c.pid.into_iter().collect() }),
+            DriverConfig::Generic(c) => Some(Claim { vid: c.vid, pids: c.pid.clone() }),
+            DriverConfig::Unconfigured => None,
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn default_config_claims_owned_mice() {
+        let c = super::claims(&super::parse(super::DEFAULT_CONFIG).unwrap());
+        assert!(c.iter().any(|x| x.vid == 0x046d && x.pids.is_empty()));
+        assert!(c.iter().any(|x| x.vid == 0x33e4 && x.pids.contains(&0x5617) && x.pids.contains(&0x5608)));
+    }
+}

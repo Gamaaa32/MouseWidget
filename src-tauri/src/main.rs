@@ -24,6 +24,12 @@ async fn refresh(app: AppHandle) -> Result<mouse_glass::Snapshot, String> {
         .map_err(|e| e.to_string())
 }
 
+/// What mice.json already covers, so auto-detect (ui/detect.js) only looks at the rest.
+#[tauri::command]
+fn configured_ids(app: AppHandle) -> Vec<mouse_glass::config::Claim> {
+    mouse_glass::config::claims(&app.state::<Shared>().config())
+}
+
 /// Widget click: open the mouse's own settings (web driver in the default browser, or an app).
 #[tauri::command]
 fn open_settings(app: AppHandle, id: String) -> Result<(), String> {
@@ -88,7 +94,7 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            get_state, refresh, fit_widget, open_settings,
+            get_state, refresh, fit_widget, open_settings, configured_ids,
             bridge::hid_list, bridge::hid_open, bridge::hid_close, bridge::hid_send, bridge::hid_get_feature
         ])
         .build(tauri::generate_context!())

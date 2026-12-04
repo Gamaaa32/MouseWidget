@@ -140,6 +140,36 @@
   });
   document.addEventListener("contextmenu", (e) => e.preventDefault());
 
-  if (!PREVIEW) TAURI.event.listen("state-updated", (e) => render(e.payload));
-  api.get().then(render);
+  // Rust reads the mice in mice.json; anything else is read here through @openmouse/protocol.
+  let snapshot = { mice: [] };
+  let detected = [];
+  let scan = null;
+  const show = () => render({ ...snapshot, mice: [...(snapshot.mice || []), ...detected] });
+
+  async function startDetector() {
+    const { createHid } = await import("./hidshim.js");
+    const { createDetector } = await import("./detect.js");
+    const hid = createHid({ invoke: TAURI.core.invoke, listen: TAURI.event.listen });
+    Object.defineProperty(navigator, "hid", { value: hid, configurable: true });
+    const drivers = await import("./vendor/openmouse-protocol/drivers/index.js");
+    scan = createDetector({ hid, drivers, configured: () => TAURI.core.invoke("configured_ids") });
+  }
+
+  async function update(next) {
+    snapshot = next;
+    show();
+    if (!scan) return;
+    try {
+      detected = await scan();
+      show();
+    } catch (e) {
+      console.warn("auto-detect:", e);
+    }
+  }
+
+  if (!PREVIEW) {
+    TAURI.event.listen("state-updated", (e) => update(e.payload));
+    startDetector().catch((e) => console.warn("auto-detect unavailable:", e));
+  }
+  api.get().then(update);
 })();
