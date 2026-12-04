@@ -40,7 +40,7 @@ export function buildTabs(status, client) {
     if (type === "choice" && !choices?.length) continue;
     add(tab, {
       id: field,
-      label: field === "performanceMode" && status.brand === "CRDRAKO" ? "Competitive mode" : label,
+      label: field === "performanceMode" && ["CRDRAKO", "G-Wolves"].includes(status.brand) ? "Competitive mode" : label,
       type,
       options: choices,
       value: status[field],
