@@ -53,12 +53,12 @@ export function buildTabs(status, client) {
   const analog = status.analogButtonTuning;
   if (analog && can("setAnalogButtonTuning")) {
     analog.buttons.forEach((button, i) => {
-      const field = (key, label, type, max) =>
+      const field = (key, label, type, max, min = 1) =>
         add("click", {
           id: key + i,
           label: `${sides[i]} ${label}`,
           type,
-          min: type === "number" ? 0 : undefined,
+          min: type === "number" ? min : undefined,
           max,
           value: button[key],
           // the feature writes all values of a button at once
@@ -68,7 +68,7 @@ export function buildTabs(status, client) {
       field("actuation", "actuation", "number", analog.maxActuation);
       field("rapidTriggerEnabled", "rapid trigger", "toggle");
       field("rapidTrigger", "rapid trigger level", "number", analog.maxRapidTrigger);
-      field("haptics", "haptics", "number", analog.maxHaptics);
+      field("haptics", "haptics", "number", analog.maxHaptics, 0); // package limits: others start at 1
     });
   }
 

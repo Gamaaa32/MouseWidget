@@ -44,3 +44,8 @@ test("a failing setter returns its message and the real status", async () => {
   const res = await applySetting(client, row(buildTabs({ dpi: 800 }, client), "dpi"), 1600);
   assert.deepEqual([res.ok, res.error, res.status.dpi], [false, "unplugged", 800]);
 });
+
+test("logitech minimums follow the package", () => {
+  const t = buildTabs({ analogButtonTuning: { maxActuation: 10, maxRapidTrigger: 5, maxHaptics: 5, buttons: [{ actuation: 5, rapidTrigger: 2, haptics: 3 }] } });
+  assert.deepEqual(["actuation0", "rapidTrigger0", "haptics0"].map((id) => row(t, id).min), [1, 1, 0]);
+});
