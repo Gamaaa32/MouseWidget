@@ -1,3 +1,4 @@
+pub mod descriptor;
 pub mod generic;
 pub mod logitech;
 
