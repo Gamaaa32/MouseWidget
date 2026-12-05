@@ -1,6 +1,9 @@
 # MouseGlass
 
-![MouseGlass widget with the settings panel open](docs/screenshot.png)
+<p>
+  <img src="docs/panel-sensor.png" width="49%" alt="Widget and settings panel, Sensor tab">
+  <img src="docs/panel-click.png" width="49%" alt="Widget and settings panel, Click tab">
+</p>
 
 A "liquid glass" desktop widget for Windows 11 that shows the battery level of wireless mice
 (Logitech, G-Wolves, WLmouse, ATK, CRDRAKO) and changes some of their settings.
