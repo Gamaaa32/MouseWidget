@@ -43,6 +43,7 @@ The active config is `%APPDATA%\id.nyoman.mouseglass\mice.json` (open it from th
 Changes are picked up automatically.
 
 ## License and credits
+- Built with [Claude Code](https://claude.com/claude-code).
 - [AGPL-3.0-or-later](LICENSE).
 - The settings panel and auto-detection use [`@openmouse/protocol`](https://www.npmjs.com/package/@openmouse/protocol)
   0.66.0 (AGPL-3.0-or-later), included in `ui/vendor/openmouse-protocol/`.
