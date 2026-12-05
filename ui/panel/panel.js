@@ -121,7 +121,6 @@ $("#tabs").onclick = (e) => {
 };
 $("#retry").onclick = () => location.reload();
 $("#close").onclick = () => invoke("close_panel");
-$("#app").hidden = id.startsWith("auto-");
 $("#app").onclick = () => invoke("open_settings", { id }).catch((e) => say(String(e), true));
 addEventListener("keydown", (e) => e.key === "Escape" && invoke("close_panel"));
 addEventListener("contextmenu", (e) => e.preventDefault());

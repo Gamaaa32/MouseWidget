@@ -302,7 +302,7 @@ mod tests {
     #[test]
     fn default_config_claims_owned_mice() {
         let c = super::claims(&super::parse(super::DEFAULT_CONFIG).unwrap());
-        assert!(c.iter().any(|x| x.vid == 0x046d && x.pids.is_empty()));
+        assert!(c.iter().any(|x| x.vid == 0x046d && x.pids.contains(&0xc0a9)));
         assert!(c.iter().any(|x| x.vid == 0x33e4 && x.pids.contains(&0x5617) && x.pids.contains(&0x5608)));
     }
 }

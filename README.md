@@ -20,6 +20,13 @@ Built with Tauri and Rust, with a plain HTML/CSS/JS interface.
 - WLmouse connected over its cable is blocked on purpose: a command sent in that mode once froze the
   cursor until the mouse was power-cycled.
 
+## Requirements and limits
+- Windows 11. Tested on seven mice from Logitech, G-Wolves, WLmouse, ATK and CRDRAKO; other mice
+  rely on auto-detection through `@openmouse/protocol` and are untested.
+- "Open app" opens the [OpenMouse control panel](https://control.openmouse.app/) in your default browser.
+  It needs WebHID (Chrome or Edge) or OpenMouse Bridge. Razer mice on Chrome 153 or later need the Bridge.
+- Brand software such as Logitech G HUB can overwrite settings while it is running.
+
 ## Preview the design
 Open `ui/index.html` in a browser to see the widget with sample data.
 

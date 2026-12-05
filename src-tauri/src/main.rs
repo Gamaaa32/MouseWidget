@@ -38,8 +38,11 @@ fn open_settings(app: AppHandle, id: String) -> Result<(), String> {
         cfg.mice.iter().find(|m| m.id == id).and_then(|m| m.settings.clone())
     };
     // mice.json from an older version has no "settings": fall back to the built-in default.
+    // auto-detected mice (ui/detect.js) have no mice.json entry
+    let auto = || id.starts_with("auto-").then(|| "https://control.openmouse.app/".to_string());
     let target = find(&app.state::<Shared>().config())
         .or_else(|| mouse_glass::config::parse(mouse_glass::config::DEFAULT_CONFIG).ok().as_ref().and_then(find))
+        .or_else(auto)
         .ok_or_else(|| format!("no \"settings\" for {id}"))?;
     let lower = target.to_ascii_lowercase();
     let res = if lower.starts_with("https://") || lower.starts_with("http://") {
