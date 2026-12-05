@@ -7,14 +7,14 @@
       "id": "logitech-gpx3",
       "name": "G Pro X3 Superstrike",
       "brand": "logitech",
-      "settings": "C:/Program Files/LGHUB/system_tray/lghub_system_tray.exe",
+      "settings": "https://control.openmouse.app/",
       "driver": { "type": "logitech" }
     },
     {
       "id": "gwolves-1",
       "name": "G-Wolves HTX Ultra 8K",
       "brand": "gwolves",
-      "settings": "https://www.mouse.fit/#/",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x33e4",
@@ -38,7 +38,7 @@
       "id": "wlmouse-1",
       "name": "WLmouse Beast G",
       "brand": "wlmouse",
-      "settings": "https://gm.wlmouse.gg/#/project/items",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x36a7",
@@ -62,7 +62,7 @@
       "id": "atk-1",
       "name": "ATK F1 V3 Ultimate+",
       "brand": "atk",
-      "settings": "https://hub.atk.pro/",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x373b",
@@ -87,7 +87,7 @@
       "id": "atk-2",
       "name": "ATK X1 Air+",
       "brand": "atk",
-      "settings": "https://hub.atk.pro/",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x373b",
@@ -112,7 +112,7 @@
       "id": "crdrako-1",
       "name": "CRDRAKO KO-ONE",
       "brand": "crdrako",
-      "settings": "https://panel.crdrako.com/#/",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x373e",
@@ -136,7 +136,7 @@
       "id": "wlmouse-2",
       "name": "WLmouse Beast Max",
       "brand": "wlmouse",
-      "settings": "https://gm.wlmouse.gg/#/project/items",
+      "settings": "https://control.openmouse.app/",
       "driver": {
         "type": "generic",
         "vid": "0x36a7",
