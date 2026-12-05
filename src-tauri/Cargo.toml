@@ -2,6 +2,7 @@
 name = "mouse-glass"
 version = "0.1.0"
 description = "Tray widget showing the battery of all wireless mice"
+license = "AGPL-3.0-or-later"
 edition = "2021"
 default-run = "mouse-glass"
 
